@@ -1,0 +1,1212 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уралпромстрой | Монолитное строительство</title>
+    
+    <!-- Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons: Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --color-primary: #2C3E50;    /* Dark Grey */
+            --color-secondary: #4A4A4A;  /* Concrete Grey */
+            --color-accent: #F39C12;     /* Orange */
+            --color-accent-hover: #D35400;
+            --color-bg: #F4F6F7;
+            --color-white: #FFFFFF;
+            --shadow-heavy: 10px 10px 0px rgba(44, 62, 80, 0.2);
+            --shadow-light: 0 4px 6px rgba(0,0,0,0.1);
+            --font-main: 'Montserrat', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--color-secondary);
+            background-color: var(--color-bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 5px;
+            background-color: var(--color-accent);
+            margin: 15px auto 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-accent-hover);
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--color-white);
+            color: var(--color-white);
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.3);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px rgba(0,0,0,0.3);
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--color-white);
+            box-shadow: var(--shadow-light);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            height: 90px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo img {
+            height: 70px; /* Adjust based on generated logo aspect ratio */
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--color-accent);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .phone-link {
+            font-weight: 700;
+            color: var(--color-primary);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.6)), 
+                        url('https://image.qwenlm.ai/public_source/6581901a-ef37-40bc-b9c3-e80564a5ce25/15898dc91-452c-41e1-9c8e-90df2d70be87.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--color-white);
+            padding-top: 90px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 20px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            font-weight: 400;
+            color: #eee;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about {
+            background-color: var(--color-white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--color-secondary);
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--color-bg);
+            border: 1px solid #eee;
+            transition: var(--transition);
+            box-shadow: var(--shadow-light);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-bottom: 4px solid var(--color-accent);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--color-accent);
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services {
+            background-color: var(--color-bg);
+            /* Concrete texture pattern via CSS */
+            background-image: radial-gradient(#ccc 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: var(--color-white);
+            padding: 40px 30px;
+            box-shadow: var(--shadow-heavy);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid var(--color-secondary);
+        }
+
+        .service-card:hover {
+            border-left: 5px solid var(--color-accent);
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            color: var(--color-primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: var(--color-secondary);
+            font-size: 0.95rem;
+        }
+
+        .service-icon-bg {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 8rem;
+            color: rgba(0,0,0,0.03);
+            z-index: 0;
+        }
+
+        .service-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- GEOGRAPHY SECTION --- */
+        .geography {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .geo-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .geo-text {
+            max-width: 700px;
+            margin-bottom: 40px;
+        }
+
+        .geo-text h2 {
+            color: var(--color-white);
+            margin-bottom: 20px;
+        }
+        
+        .geo-text h2::after {
+            background-color: var(--color-white);
+        }
+
+        .geo-map-visual {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        /* Abstract Map Representation */
+        .map-placeholder {
+            width: 80%;
+            height: 80%;
+            position: relative;
+            /* Simple SVG map outline placeholder */
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60"><path d="M10,10 Q30,5 50,10 T90,10 V50 Q70,55 50,50 T10,50 Z" fill="none" stroke="%23555" stroke-width="0.5"/></svg>') no-repeat center;
+            background-size: contain;
+        }
+
+        .map-point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: var(--color-accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--color-accent);
+            animation: pulse 2s infinite;
+        }
+
+        .map-point.urfo {
+            top: 40%;
+            left: 45%;
+            width: 20px;
+            height: 20px;
+            background-color: var(--color-white);
+            border: 3px solid var(--color-accent);
+            animation: none;
+        }
+        
+        .map-label {
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: var(--color-white);
+            background: var(--color-accent);
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        .city-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .city-tag {
+            background: rgba(255,255,255,0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: var(--transition);
+        }
+        
+        .city-tag:hover {
+            background: var(--color-accent);
+            border-color: var(--color-accent);
+            color: var(--color-white);
+        }
+
+        /* --- PROJECTS SECTION --- */
+        .projects {
+            background-color: var(--color-white);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .project-card {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: var(--shadow-heavy);
+            cursor: pointer;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(44, 62, 80, 0.95), transparent);
+            padding: 20px;
+            color: var(--color-white);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--color-accent);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* --- CONTACTS SECTION --- */
+        .contacts {
+            background-color: var(--color-bg);
+        }
+
+        .contacts-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 50px;
+            background: var(--color-white);
+            padding: 40px;
+            box-shadow: var(--shadow-heavy);
+            border-radius: 8px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(243, 156, 18, 0.1);
+            color: var(--color-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .contact-text h4 {
+            color: var(--color-primary);
+            margin-bottom: 5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .contact-text p {
+            color: var(--color-secondary);
+            font-size: 1rem;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+            font-family: var(--font-main);
+            font-size: 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            background-color: var(--color-white);
+            box-shadow: 0 0 5px rgba(243, 156, 18, 0.2);
+        }
+
+        .contact-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #1a252f;
+            color: #bdc3c7;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--color-white);
+            font-family: var(--font-main);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+            color: var(--color-white);
+        }
+
+        .social-link:hover {
+            background: var(--color-accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background-color: var(--color-white);
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 8px;
+            position: relative;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            border-top: 5px solid var(--color-accent);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-secondary);
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover {
+            color: var(--color-accent);
+        }
+
+        .modal h2 {
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(243, 156, 18, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .about-grid, .contacts-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-menu, .header-actions .btn {
+                display: none;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .header-actions {
+                gap: 15px;
+            }
+            
+            .phone-link span {
+                display: none; /* Hide number text on very small screens if needed, keep icon */
+            }
+            .phone-link::after {
+                content: '+7 (922) 137-94-94';
+                font-size: 0.9rem;
+                margin-left: 5px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu {
+                position: fixed;
+                top: 90px;
+                left: 0;
+                width: 100%;
+                background-color: var(--color-white);
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+                z-index: 999;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                border-bottom: 2px solid var(--color-accent);
+            }
+
+            .mobile-menu.active {
+                transform: translateY(0);
+            }
+
+            .mobile-menu a {
+                color: var(--color-primary);
+                font-size: 1.2rem;
+                text-align: center;
+                font-weight: 700;
+                text-transform: uppercase;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="https://image.qwenlm.ai/public_source/6581901a-ef37-40bc-b9c3-e80564a5ce25/1c1f129be-63f7-4aa5-afee-62e79de8c1ee.png" alt="Уралпромстрой Логотип">
+            </a>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#hero" class="nav-link">Главная</a></li>
+                    <li><a href="#about" class="nav-link">О компании</a></li>
+                    <li><a href="#services" class="nav-link">Услуги</a></li>
+                    <li><a href="#projects" class="nav-link">Проекты</a></li>
+                    <li><a href="#contacts" class="nav-link">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="tel:+79221379494" class="phone-link">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>+7 (922) 137-94-94</span>
+                </a>
+                <button class="btn btn-primary open-modal-btn">Связаться</button>
+            </div>
+
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu">
+            <a href="#hero" class="mobile-link">Главная</a>
+            <a href="#about" class="mobile-link">О компании</a>
+            <a href="#services" class="mobile-link">Услуги</a>
+            <a href="#projects" class="mobile-link">Проекты</a>
+            <a href="#contacts" class="mobile-link">Контакты</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Монолитное строительство в УрФО и по всей России</h1>
+            <p>Бетонные работы любой сложности. От фундамента до каркаса.</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-outline">Наши проекты</a>
+                <button class="btn btn-primary open-modal-btn">Запросить расчет</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section-padding fade-in-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2 class="section-title">О компании</h2>
+                    <p>Специализируемся на монолитном строительстве с 2005 года. Наш домашний регион — Уральский федеральный округ, но благодаря отлаженной логистике и мобильным бригадам, мы успешно реализуем проекты по всей территории России.</p>
+                    <p>Мы берем на себя полный цикл работ: от геодезической разбивки и устройства фундаментов до возведения монолитного каркаса любой этажности. Работаем с частными заказчиками и крупными девелоперами.</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <i class="fa-solid fa-flask feature-icon"></i>
+                            <h3 class="feature-title">Контроль качества</h3>
+                            <p>Собственная лаборатория контроля бетона</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fa-solid fa-truck-monster feature-icon"></i>
+                            <h3 class="feature-title">Свой парк</h3>
+                            <p>Автобетоносмесители и насосы</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fa-solid fa-snowflake feature-icon"></i>
+                            <h3 class="feature-title">Любой климат</h3>
+                            <p>Работаем в условиях Крайнего Севера</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <!-- Placeholder for an abstract construction image or diagram -->
+                    <div style="width: 100%; height: 400px; background-color: #ddd; display: flex; align-items: center; justify-content: center; color: #666; font-weight: bold; border-radius: 4px; box-shadow: var(--shadow-heavy); background: url('https://image.qwenlm.ai/public_source/6581901a-ef37-40bc-b9c3-e80564a5ce25/17ef2b96c-55fd-4b23-90f5-c2523d6a7265.png') center/cover;">
+                        <div style="background: rgba(255,255,255,0.8); padding: 20px; text-align: center;">
+                            <i class="fa-solid fa-hard-hat" style="font-size: 3rem; margin-bottom: 10px; color: var(--color-accent);"></i>
+                            <br>
+                            <span style="color: var(--color-primary);">ПРОФЕССИОНАЛЬНЫЙ ПОДХОД</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services section-padding fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Наши услуги</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fa-solid fa-city service-icon-bg"></i>
+                    <div class="service-content">
+                        <h3>Монолитное строительство</h3>
+                        <p>Возведение жилых и коммерческих объектов любой этажности. Полный цикл работ под ключ.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-layer-group service-icon-bg"></i>
+                    <div class="service-content">
+                        <h3>Устройство фундаментов</h3>
+                        <p>Плитные, свайные и ленточные фундаменты. Гидроизоляция и утепление.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-industry service-icon-bg"></i>
+                    <div class="service-content">
+                        <h3>Промышленные полы</h3>
+                        <p>Устройство бетонных полов с упрочненным верхним слоем (топпинг) для складов и цехов.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-bars service-icon-bg"></i>
+                    <div class="service-content">
+                        <h3>Арматурные работы</h3>
+                        <p>Изготовление и монтаж арматурных каркасов любой сложности. Сварка и вязка.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Geography Section -->
+    <section id="geography" class="geography section-padding fade-in-section">
+        <div class="container geo-content">
+            <div class="geo-text">
+                <h2>География присутствия</h2>
+                <p>Базовый регион — УрФО. Выезжаем на объекты по всей РФ.</p>
+            </div>
+            
+            <div class="geo-map-visual">
+                <div class="map-placeholder">
+                    <!-- Abstract points representing cities -->
+                    <div class="map-point urfo">
+                        <div class="map-label">Екатеринбург (База)</div>
+                    </div>
+                    <div class="map-point" style="top: 30%; left: 30%;"></div> <!-- Perm -->
+                    <div class="map-point" style="top: 35%; left: 35%;"></div> <!-- Chelyabinsk -->
+                    <div class="map-point" style="top: 25%; left: 40%;"></div> <!-- Tyumen -->
+                    <div class="map-point" style="top: 45%; left: 20%;"></div> <!-- Moscow -->
+                    <div class="map-point" style="top: 50%; left: 15%;"></div> <!-- SPb -->
+                    <div class="map-point" style="top: 55%; left: 60%;"></div> <!-- Novosibirsk -->
+                </div>
+            </div>
+
+            <div class="city-list">
+                <span class="city-tag">Екатеринбург</span>
+                <span class="city-tag">Тюмень</span>
+                <span class="city-tag">Челябинск</span>
+                <span class="city-tag">Пермь</span>
+                <span class="city-tag">Москва</span>
+                <span class="city-tag">Санкт-Петербург</span>
+                <span class="city-tag">Новосибирск</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects section-padding fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Реализованные проекты</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="https://image.qwenlm.ai/public_source/6581901a-ef37-40bc-b9c3-e80564a5ce25/136b9ed5c-92df-4e63-9544-fb2119809be7.png" alt="Монолитная стена" class="project-img">
+                    <div class="project-overlay">
+                        <h3 class="project-title">Жилой комплекс "Север"</h3>
+                        <p>Монолитный каркас, 18 этажей</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://image.qwenlm.ai/public_source/6581901a-ef37-40bc-b9c3-e80564a5ce25/17ef2b96c-55fd-4b23-90f5-c2523d6a7265.png" alt="Армирование фундамента" class="project-img">
+                    <div class="project-overlay">
+                        <h3 class="project-title">Складской комплекс "Логистик"</h3>
+                        <p>Фундаментная плита 2000 м²</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://image.qwenlm.ai/public_source/6581901a-ef37-40bc-b9c3-e80564a5ce25/164d391ed-463f-4369-9e83-f398873ca84d.png" alt="Промышленный пол" class="project-img">
+                    <div class="project-overlay">
+                        <h3 class="project-title">Завод ЖБИ-2</h3>
+                        <p>Промышленные полы с топпингом</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section id="contacts" class="contacts section-padding fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contacts-wrapper">
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Адрес офиса</h4>
+                            <p>г. Екатеринбург, ул. Шефская, 5в</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Телефон</h4>
+                            <p>+7 (922) 137-94-94</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p>sdmural96@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form id="requestForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Телефон" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Комментарий или описание задачи"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">УРАЛПРОМСТРОЙ</div>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fa-brands fa-vk"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Уралпромстрой. Все права защищены. <a href="#" style="text-decoration: underline;">Политика конфиденциальности</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="calculationModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Запросить расчет</h2>
+            <form id="modalForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Телефон" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Краткое описание объекта (площадь, тип работ)" style="height: 80px;"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Mobile Menu Toggle
+            const hamburger = document.querySelector('.hamburger');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            hamburger.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+                hamburger.innerHTML = mobileMenu.classList.contains('active') 
+                    ? '<i class="fa-solid fa-xmark"></i>' 
+                    : '<i class="fa-solid fa-bars"></i>';
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                    hamburger.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                });
+            });
+
+            // Modal Logic
+            const modal = document.getElementById('calculationModal');
+            const openBtns = document.querySelectorAll('.open-modal-btn');
+            const closeBtn = document.querySelector('.close-modal');
+
+            openBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    modal.classList.add('active');
+                });
+            });
+
+            closeBtn.addEventListener('click', () => {
+                modal.classList.remove('active');
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+
+            // Form Submission Simulation
+            const forms = document.querySelectorAll('form');
+            
+            forms.forEach(form => {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const btn = form.querySelector('button[type="submit"]');
+                    const originalText = btn.innerText;
+                    
+                    btn.innerText = 'Отправка...';
+                    btn.disabled = true;
+
+                    setTimeout(() => {
+                        btn.innerText = 'Отправлено!';
+                        btn.style.backgroundColor = '#27ae60';
+                        form.reset();
+                        
+                        setTimeout(() => {
+                            btn.innerText = originalText;
+                            btn.disabled = false;
+                            btn.style.backgroundColor = '';
+                            if(modal.classList.contains('active')) {
+                                modal.classList.remove('active');
+                            }
+                            alert('Спасибо! Ваша заявка успешно отправлена. Менеджер свяжется с вами в ближайшее время.');
+                        }, 1000);
+                    }, 1500);
+                });
+            });
+
+            // Scroll Animation (Intersection Observer)
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Smooth Scroll for Anchor Links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerOffset = 90;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+```
